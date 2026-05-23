@@ -8,6 +8,8 @@ Bundler.require(*Rails.groups)
 
 module BookstoreRails
   class Application < Rails::Application
+    require "prometheus_exporter/middleware"
+    config.middleware.use PrometheusExporter::Middleware
     # Initialize configuration defaults for originally generated Rails version.
     config.load_defaults 8.1
 
